@@ -1,4 +1,4 @@
-param($tk='TU_TOKEN',$c='TU_CHAT_ID',$JM=25,$em=0)
+param($tk='9043164522:AAH4s8wLgYkizDDFdNrYyATArztZeZrA2vQ',$c='8850750237',$JM=25,$em=0)
 $ErrorActionPreference=$ProgressPreference='SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol=3072
 $TG='https://api.telegram'+'.org/bot'
